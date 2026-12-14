@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYBERT FILMS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080d18;color:#fff;font-family:Arial,sans-serif}
+header{background:#101a2d;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:#ffb900}.logo span{color:#fff}
+nav a{color:#fff;text-decoration:none;margin:10px}nav a:hover{color:#ffb900}
+.search-box input{padding:11px;border-radius:20px;border:0;outline:0}
+.hero{min-height:370px;padding:95px 7%;background:linear-gradient(90deg,#080d18,rgba(8,13,24,.25)),url('https://images.unsplash.com/photo-1489599849927-2ee91?auto=format&fit=crop&w=1500&q=80') center/cover}
+.hero h1{font-size:clamp(30px,5vw,45px);margin-bottom:15px}.hero p{color:#ddd;font-size:17px;margin-bottom:25px}
+.btn{background:#ffb900;color:#111;padding:13px 24px;border:0;border-radius:5px;cursor:pointer;font-weight:bold}
+.container{padding:35px 5%}.container h2{margin-bottom:20px;border-left:5px solid #ffb900;padding-left:12px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{background:#17243a;color:#fff;border:1px solid #34435c;padding:10px 18px;border-radius:20px;cursor:pointer}
+.categories button:hover,.categories button.active{background:#ffb900;color:#111}
+.movies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.movie{background:#142037;border-radius:10px;overflow:hidden;transition:.3s}.movie:hover{transform:translateY(-5px)}
+.movie img{width:100%;height:230px;object-fit:cover;display:block}
+.movie-info{padding:15px}.movie-info h3{margin-bottom:10px}.movie-info p{color:#aab5c7;font-size:13px;margin-bottom:12px}
+.movie-info button{width:100%;padding:10px;background:#ffb900;border:0;cursor:pointer;border-radius:5px;font-weight:bold}
+#upload{background:#121e33;margin:30px 5%;border-radius:12px;padding:30px}
+#uploadForm input,#uploadForm select{width:100%;max-width:500px;padding:13px;background:#25344d;color:#fff;border:1px solid #52617a;border-radius:6px}
+#uploadForm label{color:#ffb900;display:inline-block;margin-bottom:8px}
+#uploadMessage{margin-top:15px;color:#ffb900}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal-content{background:#17243a;padding:25px;border-radius:10px;max-width:700px;width:100%}
+.modal video{width:100%;max-height:65vh;margin:20px 0;background:#000}
+footer{background:#101a2d;text-align:center;padding:25px;color:#aaa;margin-top:40px}
+@media(max-width:900px){.movies{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.movies{grid-template-columns:repeat(2,minmax(0,1fr))}header{justify-content:center}.hero{padding:75px 6%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">HYBERT <span>FILMS</span></div>
+  <nav><a href="#">Home</a><a href="#movies">Movies</a><a href="#upload">Upload Film</a><a href="#about">About</a></nav>
+  <div class="search-box"><input type="search" id="search" placeholder="Search movies..."></div>
+</header>
+<section class="hero">
+  <h1>WELCOME TO HYBERT FILMS</h1>
+  <p>Discover amazing movies and entertainment. Find your favourite films here.</p>
+  <a href="#movies"><button class="btn">Explore Movies</button></a>
+</section>
+<section class="container" id="movies">
+  <h2>Popular Movies</h2>
+  <div class="categories">
+    <button class="active" data-category="All">All</button><button data-category="Action">Action</button><button data-category="Drama">Drama</button><button data-category="Comedy">Comedy</button><button data-category="Adventure">Adventure</button>
+  </div>
+  <div class="movies" id="movieList">
+    <article class="movie" data-category="Action"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="City of Shadows poster"><div class="movie-info"><h3>City of Shadows</h3><p>2025 | Action</p><button onclick="showDetails('City of Shadows','An exciting action movie.')">View Details</button></div></article>
+    <article class="movie" data-category="Drama"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600" alt="A New Beginning poster"><div class="movie-info"><h3>A New Beginning</h3><p>2025 | Drama</p><button onclick="showDetails('A New Beginning','A story about hope and family.')">View Details</button></div></article>
+    <article class="movie" data-category="Comedy"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600" alt="Funny Friends poster"><div class="movie-info"><h3>Funny Friends</h3><p>2024 | Comedy</p><button onclick="showDetails('Funny Friends','A funny story about friendship.')">View Details</button></div></article>
+    <article class="movie" data-category="Adventure"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="Beyond Mountains poster"><div class="movie-info"><h3>Beyond Mountains</h3><p>2024 | Adventure</p><button onclick="showDetails('Beyond Mountains','An adventure in the mountains.')">View Details</button></div></article>
+  </div>
+</section>
+<section class="container" id="upload">
+  <h2>ADMIN - UPLOAD NEW FILM</h2>
+  <form id="uploadForm">
+    <label for="filmName">Movie Title</label><br><input type="text" id="filmName" placeholder="Enter movie title" required><br><br>
+    <label for="filmCategory">Movie Category</label><br><select id="filmCategory" required><option value="">Select Category</option><option>Action</option><option>Drama</option><option>Comedy</option><option>Adventure</option><option>Romance</option></select><br><br>
+    <label for="filmYear">Release Year</label><br><input type="number" id="filmYear" placeholder="Release year" min="1900" max="2100" required><br><br>
+    <label for="filmPoster">Upload Movie Poster</label><br><input type="file" id="filmPoster" accept="image/*" required><br><br>
+    <label for="filmVideo">Upload Movie Video</label><br><input type="file" id="filmVideo" accept="video/*" required><br><br>
+    <button type="submit" class="btn">UPLOAD FILM</button>
+  </form>
+  <p id="uploadMessage" role="status"></p>
+  <p style="color:#aab5c7;margin-top:12px;font-size:13px">Demo upload: selected videos are available in this browser session only. A server and storage service are needed to publish films for all visitors.</p>
+</section>
+<section class="container" id="about"><h2>About HYBERT FILMS</h2><p>HYBERT FILMS is an entertainment website designed to help visitors discover movies and explore film categories.</p></section>
+<footer><p>© 2026 HYBERT FILMS. All Rights Reserved.</p></footer>
+<div class="modal" id="modal"><div class="modal-content"><h2 id="movieTitle"></h2><p id="movieDescription"></p><video id="videoPlayer" controls></video><button class="btn" onclick="closeModal()">CLOSE</button></div></div>
+<script>
+const movieList = document.getElementById("movieList");
+const searchInput = document.getElementById("search");
+function filterMovies(category, button) {
+  document.querySelectorAll(".movie").forEach(movie => { movie.style.display = category === "All" || movie.dataset.category === category ? "block" : "none"; });
+  document.querySelectorAll(".categories button").forEach(btn => btn.classList.remove("active"));
+  button.classList.add("active"); searchInput.value = "";
+}
+document.querySelector(".categories").addEventListener("click", event => {
+  const button = event.target.closest("button[data-category]"); if (button) filterMovies(button.dataset.category, button);
+});
+searchInput.addEventListener("input", function() {
+  const value = this.value.toLowerCase().trim();
+  document.querySelectorAll(".movie").forEach(movie => { const title = movie.querySelector("h3").textContent.toLowerCase(); movie.style.display = title.includes(value) ? "block" : "none"; });
+});
+function openPlayer(title, description, videoURL) {
+  document.getElementById("movieTitle").textContent = title;
+  document.getElementById("movieDescription").textContent = description;
+  const player = document.getElementById("videoPlayer");
+  if (videoURL) { player.src = videoURL; player.style.display = "block"; }
+  else { player.pause(); player.removeAttribute("src"); player.load(); player.style.display = "none"; }
+  document.getElementById("modal").style.display = "flex";
+}
+function showDetails(title, description) { openPlayer(title, description, null); }
+function closeModal() {
+  const player = document.getElementById("videoPlayer"); player.pause(); player.removeAttribute("src"); player.load();
+  document.getElementById("modal").style.display = "none";
+}
+document.getElementById("uploadForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const name = document.getElementById("filmName").value.trim();
+  const category = document.getElementById("filmCategory").value;
+  const year = document.getElementById("filmYear").value;
+  const poster = document.getElementById("filmPoster").files[0];
+  const video = document.getElementById("filmVideo").files[0];
+  if (!poster || !video || !poster.type.startsWith("image/") || !video.type.startsWith("video/")) { alert("Please choose a valid poster image and video file."); return; }
+  const posterURL = URL.createObjectURL(poster); const videoURL = URL.createObjectURL(video);
+  const card = document.createElement("article"); card.className = "movie"; card.dataset.category = category;
+  const image = document.createElement("img"); image.src = posterURL; image.alt = name + " poster";
+  const info = document.createElement("div"); info.className = "movie-info";
+  const heading = document.createElement("h3"); heading.textContent = name;
+  const meta = document.createElement("p"); meta.textContent = year + " | " + category;
+  const watch = document.createElement("button"); watch.textContent = "WATCH FILM";
+  watch.addEventListener("click", () => openPlayer(name, year + " | " + category, videoURL));
+  info.append(heading, meta, watch); card.append(image, info); movieList.prepend(card);
+  document.getElementById("uploadMessage").textContent = "Film added to this page successfully!"; this.reset();
+});
+</script>
+</body>
+</html>
